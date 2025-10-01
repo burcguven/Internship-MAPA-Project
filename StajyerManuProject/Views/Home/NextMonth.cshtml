@@ -1,0 +1,149 @@
+﻿@model IEnumerable<StajyerManuProject.Models.Menu>
+
+@{
+    var monthNames = new Dictionary<int, string>
+    {
+        { 1, "Ocak" },
+        { 2, "Şubat" },
+        { 3, "Mart" },
+        { 4, "Nisan" },
+        { 5, "Mayıs" },
+        { 6, "Haziran" },
+        { 7, "Temmuz" },
+        { 8, "Ağustos" },
+        { 9, "Eylül" },
+        { 10, "Ekim" },
+        { 11, "Kasım" },
+        { 12, "Aralık" }
+    };
+
+    var currentMonthName = monthNames[DateTime.Now.AddMonths(1).Month];
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Next Month's Menu</title>
+    <link rel="stylesheet" href="~/css/styles.css">
+
+    <style>
+        .shuffle-button-container {
+            margin: 20px 0;
+            text-align: right;
+        }
+
+        .highlight {
+            background-color: lightpink;
+        }
+
+        .back-button-container {
+            margin: 20px ;
+            text-align: left;
+        }
+
+        .edit-button-container {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>MAPA İnşaat ve Ticaret A.Ş.</h1>
+    </header>
+    <div class="main-content">
+        <h2>@currentMonthName Ayı Öğle Yemeği Menüsü</h2>
+        <div class="edit-button-container">
+            <a href="@Url.Action("NextMonthEdit", "Home")" class="btn btn-primary">Edit Menu</a>
+        </div>
+        <div class="back-button-container">
+            <a href="@Url.Action("Index", "Home")" class="btn btn-secondary">Save changes and go back</a>
+        </div>
+        <div class="shuffle-button-container">
+            <a href="@Url.Action("ShuffleNextMonthMenu", "Home")" class="btn btn-warning">Shuffle Menu</a>
+        </div>
+        @if (Model == null || !Model.Any())
+        {
+            <p>No data available.</p>
+        }
+        else
+        {
+            var weekCounter = 1;
+            var today = DateTime.Today;
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                    </tr>
+                </thead>
+                @for (var i = 0; i < Model.Count(); i += 5)
+                {
+                    var weekMenus = Model.Skip(i).Take(5).ToList();
+                    var todayIndex = -1;
+
+                    @for (var j = 0; j < weekMenus.Count(); j++)
+                    {
+                        if (weekMenus[j].Day.Date == today)
+                        {
+                            todayIndex = j;
+                            break;
+                        }
+                    }
+
+                    <tbody>
+                        <tr class="week-number">
+                            <td colspan="5" style="background-color: lightslategray; font-weight: bold;">Week @weekCounter</td>
+                        </tr>
+                        <tr>
+                            @for (var j = 0; j < weekMenus.Count(); j++)
+                            {
+                                var item = weekMenus[j];
+                                <td class="@(j == todayIndex ? "highlight" : "")"><b>@item.Day.ToString("MM/dd/yyyy")</b></td>
+                            }
+                        </tr>
+                        <tr>
+                            @for (var j = 0; j < weekMenus.Count(); j++)
+                            {
+                                var item = weekMenus[j];
+                                <td class="@(j == todayIndex ? "highlight" : "")">@item.Soup</td>
+                            }
+                        </tr>
+                        <tr>
+                            @for (var j = 0; j < weekMenus.Count(); j++)
+                            {
+                                var item = weekMenus[j];
+                                <td class="@(j == todayIndex ? "highlight" : "")">@item.MainDish</td>
+                            }
+                        </tr>
+                        <tr>
+                            @for (var j = 0; j < weekMenus.Count(); j++)
+                            {
+                                var item = weekMenus[j];
+                                <td class="@(j == todayIndex ? "highlight" : "")">@item.SideDish</td>
+                            }
+                        </tr>
+                        <tr>
+                            @for (var j = 0; j < weekMenus.Count(); j++)
+                            {
+                                var item = weekMenus[j];
+                                <td class="@(j == todayIndex ? "highlight" : "")">@item.Dessert</td>
+                            }
+                        </tr>
+                    </tbody>
+                    weekCounter++;
+                }
+            </table>
+        }
+    </div>
+    <footer>
+        <p>&copy; 2024 StajyerManuProject - Burç Güven</p>
+    </footer>
+</body>
+</html>

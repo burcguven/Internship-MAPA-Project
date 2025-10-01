@@ -1,0 +1,46 @@
+﻿@model IEnumerable<StajyerManuProject.Models.Menu>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Next Month's Menu</title>
+    <link rel="stylesheet" href="~/css/styles.css">
+</head>
+<body>
+    <div class="edit-container">
+        <h2>Edit Next Month's Menu</h2>
+
+        <form method="post" asp-action="NextMonthEdit" class="edit-form">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Day</th>
+                        <th>Soup</th>
+                        <th>Main Dish</th>
+                        <th>Side Dish</th>
+                        <th>Dessert</th>
+                        <th>Energy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @for (int i = 0; i < Model.Count(); i++)
+                    {
+                        var item = Model.ElementAt(i);
+                        <tr>
+                            <td>@item.Day <input type="hidden" name="[@i].Day" value="@item.Day" /></td>
+                            <td><input type="text" class="form-control dish-input" name="[@i].Soup" value="@item.Soup" /></td>
+                            <td><input type="text" class="form-control dish-input" name="[@i].MainDish" value="@item.MainDish" /></td>
+                            <td><input type="text" class="form-control dish-input" name="[@i].SideDish" value="@item.SideDish" /></td>
+                            <td><input type="text" class="form-control dish-input" name="[@i].Dessert" value="@item.Dessert" /></td>
+                            <td><input type="text" class="form-control dish-input" name="[@i].Energy" value="@item.Energy" /></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            <button type="submit" class="btn btn-primary">Save</button>
+        </form>
+    </div>
+</body>
+</html>
